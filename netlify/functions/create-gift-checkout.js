@@ -1,7 +1,7 @@
 /**
  * Netlify Function: create-gift-checkout
  * Creates a Stripe Checkout Session for gift card purchases
- * LIVE MODE — updated April 29, 2026
+ * LIVE MODE — updated December 2026 (Appendix H: 7 new service gift cards, server-side price map)
  */
 
 const Stripe = require('stripe');
@@ -18,7 +18,7 @@ exports.handler = async function (event) {
         return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request body' }) };
     }
 
-    const required = ['service_key', 'price_id', 'buyer_name', 'buyer_email', 'recipient_name', 'recipient_email'];
+    const required = ['service_key', 'buyer_name', 'buyer_email', 'recipient_name', 'recipient_email'];
     for (const field of required) {
         if (!payload[field] || !payload[field].toString().trim()) {
             return { statusCode: 400, body: JSON.stringify({ error: `Missing required field: ${field}` }) };
@@ -33,17 +33,32 @@ exports.handler = async function (event) {
         return { statusCode: 400, body: JSON.stringify({ error: 'Invalid recipient email address' }) };
     }
 
-    // LIVE price IDs
-    const allowedPriceIds = [
-        'price_1TRbkPALHDTqOlAGljs9T0Yu', // Golden Package
-        'price_1TRbk4ALHDTqOlAGeCcmuhJW', // Facial
-        'price_1TRbjBALHDTqOlAGJY7dUK4z', // Hair Butter
-        'price_1TRbinALHDTqOlAGH023BiVL', // Moroccan Bath
-        'price_1TRbiGALHDTqOlAGUohaBa7O', // Smoke Bath Herbal Detox
-        'price_1TRbhRALHDTqOlAGTRVF4Gab', // Smoke Bath Steam Only
-    ];
+    // LIVE price IDs, keyed by service. The server picks the price from the
+    // service, so a buyer can't pair a cheap price with an expensive service.
+    // Any price_id sent by the browser is ignored.
+    const PRICE_BY_SERVICE = {
+        // Original cards
+        golden_package:          'price_1TRbkPALHDTqOlAGljs9T0Yu', // $355
+        facial:                  'price_1TRbk4ALHDTqOlAGeCcmuhJW', // $95
+        moroccan_bath:           'price_1TRbinALHDTqOlAGH023BiVL', // $145
+        smoke_bath_herbal_detox: 'price_1TRbiGALHDTqOlAGUohaBa7O', // $130
+        // Appendix H (Dec 2026)
+        moroccan_bath_deluxe:              'price_1UkyKZALHDTqOlAGro8m5jLb', // $199
+        yoni_smoke_deluxe:                 'price_1UkyKaALHDTqOlAGgeN1f8KS', // $145
+        facial_deluxe:                     'price_1UkyKOALHDTqOlAGdQOWGfOi', // $110
+        combo_moroccan_yoni:               'price_1UkyKaALHDTqOlAGJqWueQu2', // $275
+        combo_moroccan_deluxe_yoni:        'price_1UkyKbALHDTqOlAGSCMBzLEp', // $329
+        combo_moroccan_yoni_deluxe:        'price_1UkyKbALHDTqOlAGorlUac4n', // $290
+        combo_moroccan_deluxe_yoni_deluxe: 'price_1UkyKcALHDTqOlAG8XY8mG3g', // $344
+        // Hair Butter and Steam Only are no longer sold online (Oct 2026).
+    };
 
-    if (!allowedPriceIds.includes(payload.price_id)) {
+    const serviceKey = payload.service_key.toString().trim();
+    const priceId = Object.prototype.hasOwnProperty.call(PRICE_BY_SERVICE, serviceKey)
+        ? PRICE_BY_SERVICE[serviceKey]
+        : null;
+
+    if (!priceId) {
         return { statusCode: 400, body: JSON.stringify({ error: 'Invalid product selection' }) };
     }
 
@@ -53,10 +68,10 @@ exports.handler = async function (event) {
     try {
         const session = await stripe.checkout.sessions.create({
             mode: 'payment',
-            line_items: [{ price: payload.price_id, quantity: 1 }],
+            line_items: [{ price: priceId, quantity: 1 }],
             customer_email: payload.buyer_email,
             metadata: {
-                service_key:     payload.service_key.trim(),
+                service_key:     serviceKey,
                 buyer_name:      payload.buyer_name.trim(),
                 buyer_email:     payload.buyer_email.trim(),
                 recipient_name:  payload.recipient_name.trim(),
@@ -68,7 +83,7 @@ exports.handler = async function (event) {
             cancel_url:  `${siteUrl}/giftcard/cancelled/`,
             payment_intent_data: {
                 metadata: {
-                    service_key:     payload.service_key.trim(),
+                    service_key:     serviceKey,
                     buyer_name:      payload.buyer_name.trim(),
                     buyer_email:     payload.buyer_email.trim(),
                     recipient_name:  payload.recipient_name.trim(),
