@@ -917,3 +917,105 @@
     }
   }
 }
+
+/* ===== Appendix H Part 2 — Design B: two choice cards + amount chips ===== */
+@media only screen and (min-width: 0rem) {
+  #gc-services.gc-design-b {
+    .gc-choice-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: (12/16rem);
+      margin-bottom: (36/16rem);
+    }
+    .gc-choice {
+      appearance: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      background: var(--color-bg-alt);
+      border: 2px solid var(--color-border-soft);
+      border-radius: (20/16rem);
+      padding: (18/16rem) (14/16rem);
+      display: flex;
+      flex-direction: column;
+      gap: (6/16rem);
+      color: var(--headerColor);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      &.gc-tab-active {
+        border-color: var(--secondary);
+        background: linear-gradient(135deg, var(--secondary) 0%, #5a3490 100%);
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(59, 34, 112, 0.25);
+        .gc-choice-sub { color: rgba(255,255,255,0.85); }
+      }
+    }
+    .gc-choice-icon { font-size: (24/16rem); color: var(--primary); }
+    .gc-choice-title { font-size: (17/16rem); font-weight: 700; line-height: 1.2; }
+    .gc-choice-sub { font-size: (13/16rem); line-height: 1.4; color: var(--bodyTextColor); }
+
+    .gc-amount-panel {
+      background: var(--color-bg-alt);
+      border: 1.5px solid var(--color-border-soft);
+      border-radius: (20/16rem);
+      padding: (24/16rem) (16/16rem);
+      max-width: (720/16rem);
+    }
+    .gc-chip-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: (10/16rem);
+    }
+    .gc-chip {
+      appearance: none;
+      font-family: inherit;
+      font-size: (20/16rem);
+      font-weight: 700;
+      color: var(--secondary);
+      background: #fff;
+      border: 2px solid var(--color-border-soft);
+      border-radius: (14/16rem);
+      padding: (14/16rem) (4/16rem);
+      align-items: center;
+      box-shadow: none;
+      &.gc-selected {
+        background: var(--secondary);
+        border-color: var(--secondary);
+        color: #fff;
+      }
+    }
+    .gc-perks {
+      list-style: none;
+      margin: (22/16rem) 0 (12/16rem);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: (10/16rem);
+      li { display: flex; gap: (10/16rem); align-items: center; font-size: (15/16rem); color: var(--headerColor); }
+    }
+    .gc-perk-icon {
+      flex: none;
+      width: (28/16rem); height: (28/16rem);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(201, 162, 39, 0.15);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .gc-panel-note { font-size: (13/16rem); color: var(--bodyTextColor); margin: 0; }
+  }
+}
+@media only screen and (min-width: 48rem) {
+  #gc-services.gc-design-b {
+    .gc-choice { padding: (28/16rem) (28/16rem); }
+    .gc-choice-title { font-size: (22/16rem); }
+    .gc-choice-sub { font-size: (15/16rem); }
+    .gc-chip-group { grid-template-columns: repeat(7, 1fr); }
+    .gc-amount-panel { padding: (32/16rem); max-width: none; }
+  }
+}
+@media only screen and (min-width: 0rem) {
+  body.dark-mode #gc-services.gc-design-b {
+    .gc-choice, .gc-amount-panel { background-color: var(--dark); color: var(--bodyTextColorWhite); }
+    .gc-choice-sub, .gc-panel-note, .gc-perks li { color: var(--bodyTextColorWhite); }
+  }
+}
