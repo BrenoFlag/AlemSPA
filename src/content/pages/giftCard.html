@@ -46,8 +46,20 @@ permalink: "/giftcard/"
 <!-- ============================================ -->
 <!--            Service Picker Cards              -->
 <!-- ============================================ -->
-<section id="gc-services">
+<section id="gc-services" class="gc-design-a">
     <div class="cs-container">
+        <div class="gc-tabs" role="tablist" aria-label="Gift card type">
+            <button type="button" class="gc-tab gc-tab-active" role="tab" aria-selected="true" data-gc-tab="service">
+                <span class="gc-tab-title">By Service</span>
+                <span class="gc-tab-sub">A specific treatment</span>
+            </button>
+            <button type="button" class="gc-tab" role="tab" aria-selected="false" data-gc-tab="amount">
+                <span class="gc-tab-title">By Amount</span>
+                <span class="gc-tab-sub">Any service, never expires</span>
+            </button>
+        </div>
+
+        <div data-gc-panel="service" role="tabpanel">
         <h3 class="cs-section-label">Choose a Service</h3>
         <ul class="gc-card-group" role="list">
 
@@ -228,6 +240,63 @@ permalink: "/giftcard/"
                 </div>
             </li>
         </ul>
+        </div>
+
+        <div data-gc-panel="amount" role="tabpanel" hidden>
+        <h3 class="cs-section-label">Choose an Amount</h3>
+        <p class="gc-panel-note">They can use it toward any AlemSpa service. If the service costs more, they pay the difference when booking.</p>
+        <ul class="gc-card-group gc-amount-group" role="list">
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_100" data-gift-type="amount" data-service-name="$100 Gift Card" data-price-display="$100" data-amount="100">
+                    <span class="gc-amount-value">$100</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_150" data-gift-type="amount" data-service-name="$150 Gift Card" data-price-display="$150" data-amount="150">
+                    <span class="gc-amount-value">$150</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_200" data-gift-type="amount" data-service-name="$200 Gift Card" data-price-display="$200" data-amount="200">
+                    <span class="gc-amount-value">$200</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_250" data-gift-type="amount" data-service-name="$250 Gift Card" data-price-display="$250" data-amount="250">
+                    <span class="gc-amount-value">$250</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_300" data-gift-type="amount" data-service-name="$300 Gift Card" data-price-display="$300" data-amount="300">
+                    <span class="gc-amount-value">$300</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_350" data-gift-type="amount" data-service-name="$350 Gift Card" data-price-display="$350" data-amount="350">
+                    <span class="gc-amount-value">$350</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+            <li class="gc-card" role="listitem">
+                <div class="gc-card-inner gc-amount-card" data-service-key="amount_400" data-gift-type="amount" data-service-name="$400 Gift Card" data-price-display="$400" data-amount="400">
+                    <span class="gc-amount-value">$400</span>
+                    <p class="gc-card-desc">Toward any service</p>
+                    <button class="gc-select-btn" type="button">Select This Gift</button>
+                </div>
+            </li>
+        </ul>
+        </div>
     </div>
 </section>
 

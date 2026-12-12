@@ -917,3 +917,63 @@
     }
   }
 }
+
+/* ===== Appendix H Part 2 — Design A: tabs ===== */
+@media only screen and (min-width: 0rem) {
+  #gc-services.gc-design-a {
+    .gc-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: (6/16rem);
+      padding: (6/16rem);
+      margin: 0 auto (28/16rem);
+      max-width: (560/16rem);
+      background: var(--color-bg-alt);
+      border: 1.5px solid var(--color-border-soft);
+      border-radius: (999/16rem);
+    }
+    .gc-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      border-radius: (999/16rem);
+      padding: (12/16rem) (8/16rem);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: (2/16rem);
+      color: var(--headerColor);
+      font-family: inherit;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      &.gc-tab-active {
+        background: var(--secondary);
+        color: #fff;
+        .gc-tab-sub { color: rgba(255,255,255,0.8); }
+      }
+    }
+    .gc-tab-title { font-size: (16/16rem); font-weight: 700; }
+    .gc-tab-sub { font-size: (12/16rem); color: var(--bodyTextColor); }
+    .gc-panel-note {
+      font-size: (15/16rem);
+      color: var(--bodyTextColor);
+      margin: (-12/16rem) 0 (20/16rem);
+      max-width: (640/16rem);
+    }
+    .gc-amount-group { grid-template-columns: 1fr 1fr; gap: (12/16rem); }
+    .gc-amount-card { align-items: center; text-align: center; padding: (22/16rem) (12/16rem); }
+    .gc-amount-value { font-size: (30/16rem); font-weight: 700; color: var(--primary); line-height: 1.1; }
+    .gc-amount-card .gc-select-btn { width: 100%; }
+  }
+}
+@media only screen and (min-width: 48rem) {
+  #gc-services.gc-design-a .gc-amount-group { grid-template-columns: repeat(4, 1fr); }
+}
+@media only screen and (min-width: 0rem) {
+  body.dark-mode #gc-services.gc-design-a {
+    .gc-tabs { background-color: var(--dark); }
+    .gc-tab { color: var(--bodyTextColorWhite); }
+    .gc-tab-sub, .gc-panel-note { color: var(--bodyTextColorWhite); }
+    .gc-amount-card .gc-card-desc { color: var(--bodyTextColorWhite); }
+  }
+}
