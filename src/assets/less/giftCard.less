@@ -917,3 +917,102 @@
     }
   }
 }
+
+/* ===== Appendix H Part 2 — Design C: one page, compact list + amount chips ===== */
+@media only screen and (min-width: 0rem) {
+  html { scroll-padding-top: (90/16rem); }
+  #gc-services.gc-design-c {
+    .gc-jump {
+      position: sticky;
+      top: (72/16rem);
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: (8/16rem);
+      padding: (8/16rem) 0;
+      margin-bottom: (16/16rem);
+      background: var(--background);
+    }
+    .gc-jump-link {
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: (15/16rem);
+      padding: (12/16rem);
+      border-radius: (999/16rem);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      &:hover, &:focus-visible { background: var(--secondary); color: #fff; }
+    }
+    .gc-block { margin-bottom: (40/16rem); }
+    .gc-block-head { margin-bottom: (16/16rem); }
+    .gc-block-title { font-size: (24/16rem); color: var(--headerColor); margin: 0; }
+    .gc-block-sub { font-size: (14/16rem); color: var(--primary); margin: (4/16rem) 0 0; font-weight: 600; }
+
+    /* Compact service rows on phones */
+    .gc-list-compact {
+      gap: (10/16rem);
+      .gc-card-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "title price" "desc desc" "btn btn";
+        align-items: center;
+        column-gap: (12/16rem);
+        row-gap: (6/16rem);
+        padding: (16/16rem) (18/16rem);
+        border-radius: (16/16rem);
+        &:hover { transform: none; }
+      }
+      .gc-card-icon { display: none; }
+      .gc-card-badge { position: static; grid-area: title; justify-self: start; display: none; }
+      .gc-card-title { grid-area: title; margin: 0; font-size: (17/16rem); }
+      .gc-card-price { grid-area: price; margin: 0; font-size: (19/16rem); }
+      .gc-card-desc { grid-area: desc; margin: 0; font-size: (14/16rem); }
+      .gc-select-btn { grid-area: btn; width: 100%; margin-top: (4/16rem); }
+    }
+
+    .gc-block-amount {
+      background: linear-gradient(135deg, var(--secondary) 0%, #5a3490 100%);
+      border-radius: (20/16rem);
+      padding: (24/16rem) (16/16rem);
+      .gc-block-title { color: #fff; }
+      .gc-block-sub { color: var(--primary); }
+      .gc-panel-note { color: rgba(255,255,255,0.85); font-size: (13/16rem); margin: (16/16rem) 0 0; }
+    }
+    .gc-chip-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: (10/16rem);
+    }
+    .gc-chip {
+      appearance: none;
+      font-family: inherit;
+      font-size: (20/16rem);
+      font-weight: 700;
+      color: var(--secondary);
+      background: #fff;
+      border: 2px solid transparent;
+      border-radius: (14/16rem);
+      padding: (14/16rem) (4/16rem);
+      align-items: center;
+      box-shadow: none;
+      &:hover { transform: none; border-color: var(--primary); }
+      &.gc-selected { background: var(--primary); color: #fff; border-color: #fff; }
+    }
+  }
+}
+@media only screen and (min-width: 48rem) {
+  #gc-services.gc-design-c {
+    .gc-jump { max-width: (420/16rem); }
+    .gc-list-compact { grid-template-columns: 1fr 1fr; }
+    .gc-chip-group { grid-template-columns: repeat(7, 1fr); }
+    .gc-block-amount { padding: (32/16rem); }
+  }
+}
+@media only screen and (min-width: 0rem) {
+  body.dark-mode #gc-services.gc-design-c {
+    .gc-jump { background-color: var(--dark); }
+    .gc-jump-link { color: var(--bodyTextColorWhite); border-color: var(--bodyTextColorWhite); }
+    .gc-block-title { color: var(--bodyTextColorWhite); }
+  }
+}
