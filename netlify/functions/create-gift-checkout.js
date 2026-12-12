@@ -52,15 +52,14 @@ exports.handler = async function (event) {
         combo_moroccan_deluxe_yoni_deluxe: 'price_1UkyKcALHDTqOlAG8XY8mG3g', // $344
         // Hair Butter and Steam Only are no longer sold online (Oct 2026).
         // Appendix H Part 2 — gift cards by amount (no expiration, any service).
-        // Price IDs are filled in once the Stripe products are approved and created.
-        // Until then these stay null and the function refuses them (no checkout).
-        amount_100: null, // $100
-        amount_150: null, // $150
-        amount_200: null, // $200
-        amount_250: null, // $250
-        amount_300: null, // $300
-        amount_350: null, // $350
-        amount_400: null, // $400
+        // Stripe products "$X Gift Card | Gift Card" created Dec 12, 2026 (approved by Breno).
+        amount_100: 'price_1UlyjWALHDTqOlAGt5UeH328', // $100
+        amount_150: 'price_1UlyjjALHDTqOlAGGimLbdBy', // $150
+        amount_200: 'price_1UlyjkALHDTqOlAGwxdBnG2J', // $200
+        amount_250: 'price_1UlyjkALHDTqOlAGswKzRKkJ', // $250
+        amount_300: 'price_1UlyjlALHDTqOlAGHdRb6ymh', // $300
+        amount_350: 'price_1UlyjlALHDTqOlAG8XCtVZWO', // $350
+        amount_400: 'price_1UlyjmALHDTqOlAGogC7ckjR', // $400
     };
 
     const serviceKey = payload.service_key.toString().trim();
