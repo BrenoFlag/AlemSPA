@@ -1,7 +1,7 @@
 /**
  * Netlify Function: create-gift-checkout
  * Creates a Stripe Checkout Session for gift card purchases
- * LIVE MODE — updated December 2026 (Appendix H: 7 new service gift cards, server-side price map)
+ * LIVE MODE — updated December 2026 (Appendix H: service gift cards + gift cards by amount, server-side price map)
  */
 
 const Stripe = require('stripe');
@@ -51,6 +51,16 @@ exports.handler = async function (event) {
         combo_moroccan_yoni_deluxe:        'price_1UkyKbALHDTqOlAGorlUac4n', // $290
         combo_moroccan_deluxe_yoni_deluxe: 'price_1UkyKcALHDTqOlAG8XY8mG3g', // $344
         // Hair Butter and Steam Only are no longer sold online (Oct 2026).
+        // Appendix H Part 2 — gift cards by amount (no expiration, any service).
+        // Price IDs are filled in once the Stripe products are approved and created.
+        // Until then these stay null and the function refuses them (no checkout).
+        amount_100: null, // $100
+        amount_150: null, // $150
+        amount_200: null, // $200
+        amount_250: null, // $250
+        amount_300: null, // $300
+        amount_350: null, // $350
+        amount_400: null, // $400
     };
 
     const serviceKey = payload.service_key.toString().trim();
@@ -63,7 +73,8 @@ exports.handler = async function (event) {
     }
 
     const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
-    const siteUrl = process.env.SITE_URL || 'https://alemspa.com';
+    // Strip trailing slashes so we never build URLs like https://alemspa.com//giftcard/
+    const siteUrl = (process.env.SITE_URL || 'https://alemspa.com').replace(/\/+$/, '');
 
     try {
         const session = await stripe.checkout.sessions.create({

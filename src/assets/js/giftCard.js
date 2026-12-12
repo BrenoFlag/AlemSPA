@@ -22,6 +22,34 @@
     const giftMessage   = document.getElementById('gift_message');
     const charRemaining = document.getElementById('gc-char-remaining');
 
+    // ─── By Service / By Amount switch (Appendix H Part 2) ─────────────────────────
+    // Buttons: [data-gc-tab="service|amount"]  Panels: [data-gc-panel="service|amount"]
+    // Designs without tabs simply have no [data-gc-tab] elements.
+    var tabs = document.querySelectorAll('[data-gc-tab]');
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            showPanel(tab.getAttribute('data-gc-tab'));
+        });
+    });
+
+    function showPanel(name) {
+        tabs.forEach(function (t) {
+            var on = t.getAttribute('data-gc-tab') === name;
+            t.classList.toggle('gc-tab-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-gc-panel]').forEach(function (p) {
+            p.hidden = p.getAttribute('data-gc-panel') !== name;
+        });
+    }
+
+    // Terms text changes with the gift type
+    var termsText = document.getElementById('gc-terms-text');
+    var TERMS = {
+        service: 'I understand that gift cards are valid for <strong>180 days from the date they are sent</strong> and are non-refundable once issued.',
+        amount:  'I understand that this gift card <strong>never expires</strong>, can be used toward any AlemSpa service, and is non-refundable once issued. If a service costs more than the balance, the difference is paid at booking.'
+    };
+
     // ─── Service card selection ───────────────────────────────────────────────────
     document.querySelectorAll('.gc-select-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -33,7 +61,9 @@
     // Also allow clicking anywhere on the card
     document.querySelectorAll('.gc-card-inner').forEach(function (card) {
         card.addEventListener('click', function (e) {
-            if (e.target.tagName !== 'BUTTON') {
+            // The inner "Select" button has its own handler; chip-style cards
+            // (where the card itself is a <button>) are handled here.
+            if (!e.target.closest('.gc-select-btn')) {
                 selectService(card);
             }
         });
@@ -57,8 +87,11 @@
             priceId:     card.dataset.priceId,
             name:        card.dataset.serviceName,
             priceDisplay: card.dataset.priceDisplay,
-            amount:      card.dataset.amount
+            amount:      card.dataset.amount,
+            giftType:    card.dataset.giftType === 'amount' ? 'amount' : 'service'
         };
+
+        if (termsText) termsText.innerHTML = TERMS[selectedService.giftType];
 
         // Update summary bar
         selectedName.textContent  = selectedService.name;
@@ -126,7 +159,7 @@
         clearError();
 
         if (!selectedService) {
-            showError('Please select a service before proceeding.');
+            showError('Please select a gift card before proceeding.');
             return;
         }
 
