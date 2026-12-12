@@ -10,3 +10,10 @@ package = "netlify-plugin-cache"
     "public/assets/images", # Processed images - adjust to match your outputDir
     ".cache" # Remote Assets
   ]
+
+# Cache the hero video and poster in browsers for a year.
+# Filenames are versioned (heroVideo-v2.mp4) — upload a new name when the video changes.
+[[headers]]
+  for = "/assets/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
