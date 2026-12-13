@@ -1,7 +1,7 @@
 /**
  * Netlify Function: create-gift-checkout
  * Creates a Stripe Checkout Session for gift card purchases
- * LIVE MODE — updated December 2026 (Appendix H: 7 new service gift cards, server-side price map)
+ * LIVE MODE — updated December 2026 (Appendix H: service gift cards + gift cards by amount, server-side price map)
  */
 
 const Stripe = require('stripe');
@@ -51,6 +51,15 @@ exports.handler = async function (event) {
         combo_moroccan_yoni_deluxe:        'price_1UkyKbALHDTqOlAGorlUac4n', // $290
         combo_moroccan_deluxe_yoni_deluxe: 'price_1UkyKcALHDTqOlAG8XY8mG3g', // $344
         // Hair Butter and Steam Only are no longer sold online (Oct 2026).
+        // Appendix H Part 2 — gift cards by amount (no expiration, any service).
+        // Stripe products "$X Gift Card | Gift Card" created Dec 12, 2026 (approved by Breno).
+        amount_100: 'price_1UlyjWALHDTqOlAGt5UeH328', // $100
+        amount_150: 'price_1UlyjjALHDTqOlAGGimLbdBy', // $150
+        amount_200: 'price_1UlyjkALHDTqOlAGwxdBnG2J', // $200
+        amount_250: 'price_1UlyjkALHDTqOlAGswKzRKkJ', // $250
+        amount_300: 'price_1UlyjlALHDTqOlAGHdRb6ymh', // $300
+        amount_350: 'price_1UlyjlALHDTqOlAG8XCtVZWO', // $350
+        amount_400: 'price_1UlyjmALHDTqOlAGogC7ckjR', // $400
     };
 
     const serviceKey = payload.service_key.toString().trim();
@@ -63,7 +72,8 @@ exports.handler = async function (event) {
     }
 
     const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
-    const siteUrl = process.env.SITE_URL || 'https://alemspa.com';
+    // Strip trailing slashes so we never build URLs like https://alemspa.com//giftcard/
+    const siteUrl = (process.env.SITE_URL || 'https://alemspa.com').replace(/\/+$/, '');
 
     try {
         const session = await stripe.checkout.sessions.create({

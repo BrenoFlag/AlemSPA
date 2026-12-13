@@ -38,7 +38,7 @@ permalink: "/giftcard/"
         <div class="cs-content">
             <span class="cs-topper">Give the Gift of Wellness</span>
             <h2 class="cs-title">Share a Moment of Healing</h2>
-            <p class="cs-text">Select a service below to gift someone special. Your recipient will receive a beautifully designed digital gift card with their unique redemption code — ready to book at their convenience.</p>
+            <p class="cs-text">Gift a specific service, or choose an amount they can use toward any service. Your recipient will receive a beautifully designed digital gift card with their unique redemption code — ready to book at their convenience.</p>
         </div>
     </div>
 </section>
@@ -46,9 +46,24 @@ permalink: "/giftcard/"
 <!-- ============================================ -->
 <!--            Service Picker Cards              -->
 <!-- ============================================ -->
-<section id="gc-services">
+<section id="gc-services" class="gc-design-b">
     <div class="cs-container">
-        <h3 class="cs-section-label">Choose a Service</h3>
+        <h3 class="cs-section-label">Step 1 — How would you like to gift?</h3>
+        <div class="gc-choice-group" role="tablist" aria-label="Gift card type">
+            <button type="button" class="gc-choice gc-tab gc-tab-active" role="tab" aria-selected="true" data-gc-tab="service">
+                <span class="gc-choice-icon" aria-hidden="true">🌿</span>
+                <span class="gc-choice-title">Gift a Service</span>
+                <span class="gc-choice-sub">Pick the exact treatment. Valid for 180 days.</span>
+            </button>
+            <button type="button" class="gc-choice gc-tab" role="tab" aria-selected="false" data-gc-tab="amount">
+                <span class="gc-choice-icon" aria-hidden="true">✦</span>
+                <span class="gc-choice-title">Gift an Amount</span>
+                <span class="gc-choice-sub">They choose the service. Never expires.</span>
+            </button>
+        </div>
+
+        <div data-gc-panel="service" role="tabpanel">
+        <h3 class="cs-section-label">Step 2 — Choose a Service</h3>
         <ul class="gc-card-group" role="list">
 
             <!-- Golden Package -->
@@ -228,6 +243,28 @@ permalink: "/giftcard/"
                 </div>
             </li>
         </ul>
+        </div>
+
+        <div data-gc-panel="amount" role="tabpanel" hidden>
+        <h3 class="cs-section-label">Step 2 — Choose an Amount</h3>
+        <div class="gc-amount-panel">
+        <div class="gc-chip-group" role="group" aria-label="Gift card amounts">
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_100" data-gift-type="amount" data-service-name="$100 Gift Card" data-price-display="$100" data-amount="100">$100</button>
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_150" data-gift-type="amount" data-service-name="$150 Gift Card" data-price-display="$150" data-amount="150">$150</button>
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_200" data-gift-type="amount" data-service-name="$200 Gift Card" data-price-display="$200" data-amount="200">$200</button>
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_250" data-gift-type="amount" data-service-name="$250 Gift Card" data-price-display="$250" data-amount="250">$250</button>
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_300" data-gift-type="amount" data-service-name="$300 Gift Card" data-price-display="$300" data-amount="300">$300</button>
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_350" data-gift-type="amount" data-service-name="$350 Gift Card" data-price-display="$350" data-amount="350">$350</button>
+            <button type="button" class="gc-card-inner gc-chip" data-service-key="amount_400" data-gift-type="amount" data-service-name="$400 Gift Card" data-price-display="$400" data-amount="400">$400</button>
+        </div>
+        <ul class="gc-perks" role="list">
+            <li><span class="gc-perk-icon" aria-hidden="true">∞</span> Never expires</li>
+            <li><span class="gc-perk-icon" aria-hidden="true">✦</span> Use toward any service — even new ones</li>
+            <li><span class="gc-perk-icon" aria-hidden="true">↺</span> Any unused balance stays on the code</li>
+        </ul>
+            <p class="gc-panel-note">If the service costs more than the gift card, the difference is paid when booking.</p>
+        </div>
+        </div>
     </div>
 </section>
 
@@ -328,7 +365,7 @@ permalink: "/giftcard/"
                 <label class="gc-checkbox-label">
                     <input class="gc-checkbox" type="checkbox" id="gc-terms" name="terms" required>
                     <span class="gc-checkbox-custom"></span>
-                    <span class="gc-checkbox-text">I understand that gift cards are valid for <strong>180 days from the date they are sent</strong> and are non-refundable once issued.</span>
+                    <span class="gc-checkbox-text" id="gc-terms-text">I understand that gift cards are valid for <strong>180 days from the date they are sent</strong> and are non-refundable once issued.</span>
                 </label>
             </div>
 
